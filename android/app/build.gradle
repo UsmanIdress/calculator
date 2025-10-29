@@ -85,22 +85,28 @@ android {
         versionCode 1
         versionName "1.0"
     }
-    signingConfigs {
+   signingConfigs {
         debug {
             storeFile file('debug.keystore')
-            storePassword 'android'
+            storePassword 'usman0691'
             keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            keyPassword 'usman0691'
+        }
+        release {
+            storeFile file('calculator-key.keystore')       // Your release keystore
+            storePassword 'usman0691'                        // Your keystore password
+            keyAlias 'calculator-key'                       // Your key alias
+            keyPassword 'usman0691'                          // Your key password
         }
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
